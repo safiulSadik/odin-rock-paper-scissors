@@ -1,18 +1,9 @@
-const askToPlay = confirm("Want to play Rock, Paper, Scissors?");
-let playAgain = true;
-
 function getComputerChoice() {
   let randomValue = Math.floor(Math.random() * 3) + 1;
 
-  let computerChoice;
-  if (randomValue === 1) {
-    computerChoice = "rock";
-  } else if (randomValue === 2) {
-    computerChoice = "paper";
-  } else {
-    computerChoice = "scissor";
-  }
-  return computerChoice;
+  let computerChoices = ["rock", "paper", "scissor"];
+
+  return computerChoices[randomValue];
 }
 
 function getUserChoice() {
@@ -26,12 +17,12 @@ function getUserChoice() {
     return userChoice;
   } else if (userChoice === "") {
     alert("empty string!\nPlease type Rock, Paper or Scissor!");
-    getUserChoice();
+    return getUserChoice();
   } else if (!userChoice) {
-    alert("Looks like you changed your mind!\nMaybe next time.")
+    alert("Looks like you changed your mind!\nMaybe next time.");
   } else {
     alert("Please enter Rock, Paper or Scissors!");
-    getUserChoice();
+    return getUserChoice();
   }
 }
 
@@ -48,6 +39,8 @@ function playRound(computerChoice, userChoice) {
     alert("Computer Wins!");
   }
 }
+
+const askToPlay = confirm("Want to play Rock, Paper, Scissors?");
 
 function playGame() {
   if (askToPlay) {
